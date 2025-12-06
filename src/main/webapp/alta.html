@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<title>AltaPaciente</title>
+	
+	<script>
+	function validar() {
+		var numero, letra, letras, formato;
+		letras = 'TRWAGMYFPDXBNJZSQVHLCKET';
+		formato = /^\d{8}[a-zA-Z]$/;
+		dni = document.forms["formulario"]["dni"].value;
+		if(formato.test(dni)){
+			numero = dni.substr(0, dni.length-1);
+			letra = dni.substr(dni.length-1, 1);
+			numero = numero % 23;
+			letras=letras.substring(numero, numero+1);
+			if (letras!=letra) {
+				alert("Letra errónea");
+				return false;
+			}
+			else
+			return true;
+		}
+		else{
+			alert("Formato erróneo");
+			return false;
+		}
+	}
+	</script>
+	
+	
+</head>
+<body>
+	<table>
+		<tr>
+			<td><img src="images/logo.png">
+			</td>
+			<td>Gestión hospitalaria
+			</td>
+		</tr>
+	</table>
+	
+	<a href="index.html">Inicio</a>
+	<a href="alta.html">Alta</a>
+	<a href="baja.html">Baja</a>
+	<a href="consulta.html">Consulta</a>
+	
+	<form name="formulario" method="post" action="alta.html" onsubmit="return validar();">
+		<table>
+			<tr>
+				<td valign="top"><label for="first name">Name:</label></td>
+				<td valign="top"><input type="text" name="nombre" maxlength="50" size="30"></td>
+			</tr>
+			
+			<tr>
+				<td valign="top"><label for="first name">Last Name:</label></td>
+				<td valign="top"><input type="text" name="apellidos" maxlength="50" size="30"></td>
+			</tr>
+			
+			<tr>
+				<td valign="top"><label for="first name">DNI:</label></td>
+				<td valign="top"><input type="text" name="dni" maxlength="50" size="30"></td>
+			</tr>
+			
+			<tr>
+				<td colspan="2" style="text-align:left"><input type="submit" value="Submit"></td>
+			</tr>
+		</table>
+	</form>
+</body>
+</html>
